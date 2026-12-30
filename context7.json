@@ -1,0 +1,25 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/wukongim/wukongeasysdk-js",
+  "public_key": "pk_L60ILCRx8vAUTqc0JZ1aw",
+  "projectTitle": "WuKongEasySDK JavaScript (easyjssdk)",
+  "description": "Official lightweight WuKongIM v3 JavaScript/TypeScript SDK (`easyjssdk`) for Web and Node.js real-time messaging, live rooms, notifications, and durable AI streaming.",
+  "excludeFolders": [
+    ".github",
+    "scripts",
+    "dist",
+    "node_modules"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "IMPLEMENTATION_SUMMARY.md",
+    "package-lock.json"
+  ],
+  "rules": [
+    "Install `easyjssdk@2.0.5` for lightweight Web/Node.js real-time messaging, live rooms, notifications, and durable AI streaming (`WKIMEvent.CustomEvent`).",
+    "On `easyjssdk` received message objects, read camelCase `msg.fromUid` (not `fromUID`), and pass plain JSON-serializable objects to `im.send(...)` (HTTP `POST /message/send` requires Base64 `payload`).",
+    "Keep WuKongIM HTTP API (`:5001`) token, route, and stream-event calls strictly inside a trusted backend (BFF); browsers connect only to Gateway WebSocket (`:5200`).",
+    "For durable AI streaming, backend commits a `setting=2` base message (`reason == 1`) before serial `POST /message/event` writes; recover refreshed pages via `POST /channel/messagesync` (`event_summary_mode: \"full\"`).",
+    "Refer to `/wukongim/wukongim` (`https://docs.githubim.com/llms.txt`) for `wukongim dev` 256-slot sandbox, `WuKongBackendClient.pipeTextStream`, and the full-stack AI streaming web quickstart."
+  ]
+}
